@@ -1,0 +1,187 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.header {
+  width: 100%;
+  text-align: center;
+  border-bottom: 1px solid var(--border-empty);
+  padding: 10px 0 6px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  letter-spacing: 0.2rem;
+}
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #a0a0a0;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px 8px;
+  gap: 24px;
+}
+
+/* ---------- 6 x 5 grid ---------- */
+.game-board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+/* ---------- Tile states (conditional classes) ---------- */
+.tile {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 2px solid var(--border-empty);
+  user-select: none;
+}
+.tile.pending {
+  border-color: var(--border-filled);
+  animation: pop 0.1s ease-in-out;
+}
+.tile.correct,
+.tile.present,
+.tile.absent {
+  border: none;
+  animation: flip 0.5s ease forwards;
+  animation-fill-mode: backwards;
+}
+.tile.correct { background-color: var(--green); }
+.tile.present { background-color: var(--yellow); }
+.tile.absent  { background-color: var(--gray); }
+
+/* ---------- Virtual keyboard ---------- */
+.keyboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.key {
+  flex: 1;
+  max-width: 43px;
+  height: 58px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--key-bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.key:hover { filter: brightness(1.1); }
+.key.wide {
+  max-width: 68px;
+  flex: 1.5;
+  font-size: 0.75rem;
+}
+.key.correct { background-color: var(--green); }
+.key.present { background-color: var(--yellow); }
+.key.absent  { background-color: var(--gray); }
+
+/* ---------- Toast + modal ---------- */
+.toast {
+  position: fixed;
+  top: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.4);
+  background: #fff;
+  color: #000;
+  font-weight: bold;
+  padding: 12px 18px;
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  animation: fadeIn 0.4s ease 1.3s backwards;
+}
+.modal {
+  background: #1e1e20;
+  border: 1px solid var(--border-filled);
+  border-radius: 10px;
+  padding: 28px 36px;
+  text-align: center;
+  min-width: 300px;
+}
+.modal h2 { margin-top: 0; font-size: 1.8rem; }
+.solution-reveal {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 0.4rem;
+  margin: 14px 0 22px;
+  color: var(--green);
+}
+.restart-btn {
+  background: var(--green);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 12px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ---------- Animations ---------- */
+@keyframes flip {
+  0%   { transform: rotateX(0deg);   background-color: var(--bg); }
+  50%  { transform: rotateX(90deg);  background-color: var(--bg); }
+  100% { transform: rotateX(0deg); }
+}
+@keyframes pop {
+  50% { transform: scale(1.1); }
+}
+.shake { animation: shake 0.5s; }
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 400px) {
+  .tile { width: 52px; height: 52px; font-size: 1.6rem; }
+}
